@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f3;
+  --foreground: #1c1917;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body:has(:target) #opening-cover {
+  display: none;
+}
+
+.font-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* studio accordion */
+@keyframes accordion-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-accordion-open {
+  animation: accordion-open 0.2s ease-out;
+}
+
+/* ═══ Motion Serene template ═══ */
+
+:root {
+  --ms-bone: #f7f6f3;
+  --ms-cream: #f0ede8;
+  --ms-gold: #9b7a32;
+  --ms-gold-light: #be9b4f;
+  --ms-charcoal: #3a3a3f;
+  --ms-muted: #6b6b6f;
+  --ms-card: #ffffff;
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+@keyframes swing-botanical {
+  0% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(3deg);
+  }
+}
+
+.swing-0 {
+  animation: swing-botanical 2s ease-in-out 0s alternate infinite;
+  transform-origin: left top;
+}
+.swing-1 {
+  animation: swing-botanical 2s ease-in-out 0.25s alternate infinite;
+  transform-origin: left top;
+}
+.swing-2 {
+  animation: swing-botanical 2s ease-in-out 0.5s alternate infinite;
+  transform-origin: center top;
+}
+.swing-3 {
+  animation: swing-botanical 2s ease-in-out 0s alternate infinite;
+  transform-origin: right bottom;
+}
+.swing-4 {
+  animation: swing-botanical 2s ease-in-out 0.25s alternate infinite;
+  transform-origin: right bottom;
+}
+.swing-5 {
+  animation: swing-botanical 2s ease-in-out 0.5s alternate infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3s ease-in-out infinite;
+}
