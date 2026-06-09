@@ -24,6 +24,8 @@ export type InvitationDesignSettings = {
   fontFamily?: "serif" | "sans" | "mono";
   fontScale?: number;
   coverImage?: string;
+  backgroundColor?: string;
+  surfaceColor?: string;
 };
 
 export type InvitationCopySettings = {
@@ -72,6 +74,8 @@ export function PublicInvitationExperience({
   ];
   const accentColor = design?.themeColor ?? "#8f713d";
   const textColor = design?.textColor ?? "#1c1917";
+  const backgroundColor = design?.backgroundColor ?? "#efeae1";
+  const surfaceColor = design?.surfaceColor ?? "#f8f5ed";
   const fontStack =
     design?.fontFamily === "sans"
       ? "var(--font-sans)"
@@ -114,10 +118,20 @@ export function PublicInvitationExperience({
 
   return (
     <main
-      className={cn("bg-[#efeae1] text-stone-900", embedded ? "relative h-full overflow-hidden" : "min-h-screen")}
-      style={{ "--invite-accent": accentColor, "--invite-text": textColor, "--invite-font-scale": scale } as CSSProperties}
+      className={cn("text-stone-900", embedded ? "relative h-full overflow-hidden" : "min-h-screen")}
+      style={
+        {
+          "--invite-accent": accentColor,
+          "--invite-text": textColor,
+          "--invite-font-scale": scale,
+          backgroundColor,
+        } as CSSProperties
+      }
     >
-      <div className={cn("mx-auto max-w-[430px] bg-[#f8f5ed] shadow-2xl shadow-stone-950/20", embedded ? "h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "min-h-screen")}>
+      <div
+        className={cn("mx-auto max-w-[430px] shadow-2xl shadow-stone-950/20", embedded ? "h-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "min-h-screen")}
+        style={{ backgroundColor: surfaceColor }}
+      >
         {!embedded && <div id="opening-cover" className="fixed inset-0 z-50 flex h-dvh w-screen flex-col items-center justify-center bg-[#1f1b18]/95 px-6 text-center text-white">
           <div className="flex flex-col items-center">
             <span className="text-xs uppercase tracking-[0.34em] text-amber-100/75">The Wedding Of</span>
@@ -130,7 +144,11 @@ export function PublicInvitationExperience({
           </div>
         </div>}
 
-        <section id="invite" className={cn("relative flex min-h-[100dvh] flex-col overflow-hidden bg-gradient-to-b px-7 py-9 text-center", !design?.coverImage && template.palette, isDark && "text-white")}>
+        <section
+          id="invite"
+          className={cn("relative flex min-h-[100dvh] flex-col overflow-hidden px-7 py-9 text-center", !design?.coverImage && !design?.backgroundColor && "bg-gradient-to-b", !design?.coverImage && !design?.backgroundColor && template.palette, isDark && "text-white")}
+          style={design?.backgroundColor && !design?.coverImage ? { backgroundColor: surfaceColor } : undefined}
+        >
           {design?.coverImage && (
             <>
               <Image src={design.coverImage} alt="Invitation cover" fill priority={embedded} className="object-cover" sizes="430px" />

@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  type CSSProperties,
   type FormEvent,
   type ReactNode,
   useCallback,
@@ -44,14 +45,17 @@ const fallbackCountdownDate = new Date("2026-12-12T00:00:00+08:00");
 export function MotionSereneTemplate({
   invitation,
   embedded = false,
+  backgroundColor,
 }: {
   invitation: InvitationData;
   embedded?: boolean;
+  backgroundColor?: string;
 }) {
   const [isOpen, setIsOpen] = useState(embedded);
   const [activePanel, setActivePanel] = useState<DockKey | null>(null);
   const [rsvpStatus, setRsvpStatus] = useState<string | null>(null);
   const reduce = useReducedMotion();
+  const darkBackground = backgroundColor ? isDarkHex(backgroundColor) : false;
 
   const programme = invitation.programme ?? [
     {
@@ -107,6 +111,17 @@ export function MotionSereneTemplate({
         embedded
           ? "h-full bg-[var(--ms-bone)]"
           : "min-h-screen bg-[var(--ms-bone)]"
+      }
+      style={
+        backgroundColor
+          ? ({
+              "--ms-bone": backgroundColor,
+              "--ms-cream": darkBackground ? "#2f2a24" : "#f0ede8",
+              "--ms-charcoal": darkBackground ? "#f8f5ed" : "#3a3a3f",
+              "--ms-muted": darkBackground ? "#d8d1c2" : "#6b6b6f",
+              "--ms-card": darkBackground ? "#2a251f" : "#ffffff",
+            } as CSSProperties)
+          : undefined
       }
     >
       <div
@@ -1332,4 +1347,14 @@ function getDayOfWeek(dateStr: string) {
   const parsed = Date.parse(dateStr);
   if (Number.isNaN(parsed)) return "Sabtu";
   return days[new Date(parsed).getDay()];
+}
+
+function isDarkHex(hex: string) {
+  const normalized = hex.replace("#", "");
+  if (normalized.length !== 6) return false;
+  const red = Number.parseInt(normalized.slice(0, 2), 16);
+  const green = Number.parseInt(normalized.slice(2, 4), 16);
+  const blue = Number.parseInt(normalized.slice(4, 6), 16);
+  const luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255;
+  return luminance < 0.35;
 }

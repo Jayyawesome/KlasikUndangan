@@ -28,6 +28,7 @@
 *-screenshot.png
 expanded-template-catalog.png
 celestial-template-preview.png
+studio-*.png
 
 # debug
 npm-debug.log*
@@ -38,6 +39,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
